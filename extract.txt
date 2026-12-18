@@ -1,0 +1,6 @@
+Steps:
+1. Open the chart URL (<your chart URL from the exam page>) in headless Chrome.
+2. Read inline script: points[] each have label, bucket and a base64 PNG "image" (exact revenue rendered as digits).
+3. Decode each PNG, view upscaled, read the 5 digits; sanity-check against bucket*5k bar height.
+4. Write report.json with assignment ID and label->integer values.
+Script: re.findall(r'"label":"(D\d+)","bucket":\d+,"image":"data:image/png;base64,([^"]+)"', script) -> base64.b64decode -> PNG -> read digits.
